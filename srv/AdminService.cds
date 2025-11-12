@@ -1,49 +1,39 @@
-using {flexso.cap.htf as my} from '../db/schema';
+using { flexso.cap.htf as my } from '../db/schema';
 
-service AdminService {
+service AdminService @(path:'/odata/v4/admin') {
 
-    // Symbol translation app ***********************************************************************************************
-    entity Symbols            as projection on my.Symbol
-        actions {
-            action translateSymbolBound();
-        };
+  // Symbol translation app *************************************************************
+  entity Symbols as projection on my.Symbol
+    actions {
+      action translateSymbolBound();
+    };
 
-    entity SymbolTranslations as projection on my.SymbolTranslation;
+  entity SymbolTranslations as projection on my.SymbolTranslation;
+  entity Languages          as projection on my.Language;
 
-    entity Languages          as projection on my.Language;
+  // Base repair ************************************************************************
+  entity ProductCamera as projection on my.ProductCamera
+    actions { action produce(); };
 
-    // Base repair ***********************************************************************************************
+  entity Materials as projection on my.Material
+    actions { action order(amount: Int16, id: UUID); };
 
-    entity ProductCamera      as projection on my.ProductCamera
-        actions {
-            action produce();
-        };
+  entity Production  as projection on my.Production;
 
-    entity Materials          as projection on my.Material
-        actions {
-            action order(amount: Int16, id: UUID);
-        };
+  entity Installation as projection on my.Installation
+    actions { action replace(id: UUID); };
 
-    entity Production         as projection on my.Production;
+  entity State as projection on my.State;
 
-    entity Installation       as projection on my.Installation
-        actions {
-            action replace(id: UUID);
-        };
+  // Sonar app **************************************************************************
+  entity Sonar             as projection on my.Sonar;
+  entity SubnauticLocation as projection on my.SubnauticLocation;
+  entity SonarType         as projection on my.SonarType;
 
-    entity State              as projection on my.State;
+  // Security Overview ******************************************************************
+  entity CameraImages as projection on my.CameraImages;
 
-    // Sonar app ***********************************************************************************************
-    entity Sonar              as projection on my.Sonar;
-    entity SubnauticLocation  as projection on my.SubnauticLocation;
-    entity SonarType          as projection on my.SonarType;
-    
-    // Security Overview app ***********************************************************************************************
-    entity CameraImages       as projection on my.CameraImages;
-
-    //These functions below might be able to help you in setting up the security overview app
-    //Or they could be a good starting point for your own functions or actions!
-    function checkCameraAvailability() returns Boolean;
-
-    function getCamerarecordingIdForLocation(location: UUID) returns UUID;
+  // Helper functions used by Security Overview
+  function checkCameraAvailability() returns Boolean;
+  function getCamerarecordingIdForLocation(location: UUID) returns UUID;
 }

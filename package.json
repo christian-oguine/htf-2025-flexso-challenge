@@ -14,10 +14,12 @@
   "devDependencies": {
     "@cap-js/cds-types": "^0.6.5",
     "@cap-js/sqlite": "^1.11.1",
-    "cds-plugin-ui5": "^0.9.3"
+    "cds-plugin-ui5": "^0.9.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
   },
   "scripts": {
-    "start": "cds-ts watch --livereload false",
+    "start": "npx cds watch --livereload false",
     "build-apps": "npm-run-all --parallel watch-build-baserepair watch-build-securityoverview watch-build-sonaroverview watch-build-symboltranslation",
     "watch-build-baserepair": "cd app/baserepair && ui5 build --config=ui5.yaml --clean-dest --dest dist",
     "watch-build-securityoverview": "cd app/securityoverview && ui5 build --config=ui5.yaml --clean-dest --dest dist",
