@@ -2,7 +2,7 @@
   "name": "htf2025",
   "version": "1.0.0",
   "description": "A simple CAP project.",
-  "repository": "<Add your repository here>",
+  "repository": "https://github.com/christian-oguine/htf-2025-flexso-challenge",
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
